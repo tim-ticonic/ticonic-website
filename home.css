@@ -192,3 +192,16 @@ a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) {
     .action { transition: none; }
 }
+
+
+.chinatown-showcase .chinatown-title {
+    margin-bottom: 4px;
+}
+
+.game-beta {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: #f3f1eb;
+    margin: 0 0 16px;
+}
