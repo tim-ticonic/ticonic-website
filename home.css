@@ -1,0 +1,194 @@
+:root {
+    color-scheme: dark;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: #f3f1eb;
+    background: #111721;
+    font-synthesis: none;
+    --line: #3d4855;
+    --accent: #6ce4d1;
+    --muted: #c2ccd2;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: inherit; }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+
+.site-shell {
+    width: min(100% - 80px, 1280px);
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.site-header {
+    padding: 22px 0 26px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.brand {
+    margin: 0;
+    font-weight: 700;
+    font-size: clamp(25px, 2.6vw, 36px);
+    letter-spacing: -0.035em;
+    line-height: 1.15;
+}
+
+.brand a { text-decoration: none; }
+.header-link, .site-footer a { color: var(--accent); text-underline-offset: 4px; }
+.header-link { font-size: 17px; }
+
+.game-showcases {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0;
+}
+
+.game-showcase {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+    align-items: center;
+    column-gap: clamp(28px, 4vw, 64px);
+    padding: 16px 0 26px;
+}
+
+.game-showcase + .game-showcase {
+    border-top: 1px solid var(--line);
+    padding-top: 28px;
+    padding-bottom: 30px;
+}
+
+.chinatown-showcase {
+    grid-template-columns: minmax(0, .88fr) minmax(0, 1.35fr);
+}
+
+.game-art {
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 10px;
+    text-decoration: none;
+}
+
+.rocknor-screen { width: 100%; height: auto; display: block; }
+
+/* The original artwork includes sample navigation controls at the bottom.
+   Only show the illustration, not the sample buttons. */
+.chinatown-art {
+    aspect-ratio: 1586 / 756;
+    background: #f8e6c7;
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.chinatown-art img { width: 100%; height: auto; display: block; }
+
+.game-details {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.chinatown-showcase .game-details {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.rocknor-title {
+    margin: 0 0 12px;
+    width: min(82%, 355px);
+}
+
+.rocknor-logo { display: block; width: 100%; height: auto; }
+
+.chinatown-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 700;
+    font-size: clamp(34px, 4.5vw, 59px);
+    line-height: 1.1;
+    letter-spacing: -0.045em;
+    margin: 0 0 18px;
+}
+
+.chinatown-title span { color: #f0523d; }
+
+.description {
+    margin: 0;
+    line-height: 1.4;
+    font-size: clamp(19px, 1.9vw, 24px);
+    font-weight: 500;
+    max-width: 32em;
+}
+
+.rocknor-showcase .description { font-weight: 650; }
+
+.platform {
+    margin: 16px 0 21px;
+    color: var(--muted);
+    font-size: clamp(16px, 1.6vw, 19px);
+}
+
+.action {
+    display: inline-block;
+    min-width: 174px;
+    padding: 13px 25px;
+    border-radius: 6px;
+    color: #fff;
+    background: #0f766e;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.3;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 150ms ease;
+}
+
+.action:hover { background: #115e59; }
+
+.site-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    padding: 22px 0 25px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.site-footer nav { display: flex; flex-wrap: wrap; gap: 18px; }
+
+@media (max-width: 760px) {
+    .site-shell { width: min(100% - 36px, 600px); }
+    .site-header { padding: 20px 0; gap: 12px; }
+    .brand { font-size: clamp(22px, 5.7vw, 29px); }
+    .header-link { font-size: 16px; }
+
+    .game-showcase, .chinatown-showcase {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 20px;
+        padding: 10px 0 30px;
+    }
+
+    .game-showcase + .game-showcase { padding-top: 28px; }
+    .game-details { align-items: center; text-align: center; padding: 0 5px; }
+    .rocknor-title { width: min(65%, 260px); margin-bottom: 12px; }
+    .chinatown-title { font-size: clamp(35px, 9vw, 46px); margin-bottom: 12px; }
+    .description { font-size: 19px; }
+    .platform { margin: 12px 0 18px; font-size: 16px; }
+    .site-footer { justify-content: center; text-align: center; border-top: 1px solid var(--line); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .action { transition: none; }
+}
